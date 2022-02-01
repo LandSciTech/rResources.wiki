@@ -24,6 +24,6 @@ Use `usethis::use_pkgdown_github_pages()` to add a GitHub action to build the we
 ### CRAN R CMD CHECK NOTES that have caused issues
 You will get a NOTE that says “no visible binding for global variable” if you use dplyr because column names are not really objects. Need to add .data$ before each, [see](https://dplyr.tidyverse.org/articles/programming.html#eliminating-r-cmd-check-notes-1)
 
-This also happened for me when I had data that I wanted to be available inside functions and also to the user. You can make it available to users with `use_data(dataset)` but you need to refer to it in the package with `package::dataset`
+This also happened for me when I had data that I wanted to be available inside functions and also to the user. You can make it available to users with `use_data(dataset)` but you need to refer to it in the package with `package::dataset`. I have now had an issue with this where building the pkgdown website failed saying "dataset is not exported from namespace package" so not sure what the best answer is. At the moment I am including the data as both external and internal which seems to work. 
 
 
