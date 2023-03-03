@@ -1,0 +1,2 @@
+Use the package [`rcompendium`](https://frbcesab.github.io/rcompendium/) to create a new "compendium" for your R code, data and potentially paper. This will create a standard folder structure that makes it easy to remember paths across projects and set up useful strategies for ensuring reproducibility. 
+Follow the Getting Started and Working with a Compendium articles on the package website to get set up. After initial set up it is easy to start a new project with `rcompendium::new_compendium`
