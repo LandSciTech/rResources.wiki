@@ -1,10 +1,38 @@
+## Reproducibility
+**TLDR:** Use the [rcompendium](https://frbcesab.github.io/rcompendium/) package or something similar
+
+All code should be reproducible on someone else's computer with minimal effort. There are typically two challenges for this, managing data and managing package versions. 
+
+### Managing data
+Large data sets are typically not stored on GitHub so they need to be shared another way such as through Google drive or OSF or similar. Ideally they should be downloaded from here in the analysis code using eg [googledrive](https://googledrive.tidyverse.org/) or [osfr](https://docs.ropensci.org/osfr/). Either way the project should have a standard folder structure (eg the default in [rcompendium](https://frbcesab.github.io/rcompendium/articles/working_with_a_compendium.html) so that relative paths in the code continue to work.  
+
+### Managing package versions
+For an analysis project that will eventually be shared in a static way use [renv](https://rstudio.github.io/renv/articles/renv.html) to track the packages used and their versions (also included in [rcompendium](https://frbcesab.github.io/rcompendium/articles/working_with_a_compendium.html#using-renv)). If you are creating a tool it should follow R package structure and have all packages recorded in DESCRIPTION (see [`usethis::use_package`](https://usethis.r-lib.org/reference/use_package.html))
+
+### Coding practices
+
+* [Never use setwd().](https://www.tidyverse.org/blog/2017/12/workflow-vs-script/) Set up your project so that all the files you need are in a folder within the project. If you need to get data that is outside the project you could set the path at the top of the script or better yet put it online and download it programmatically. 
+
+* Put all sourced files, hardcoded variables and any paths that might need to be changed at the top of the script. 
+```
+# at the top of the script
+datPth <- “path/to/data/folder”
+#...
+#...
+# Wherever it is used
+myData <- read.csv(file.path(datPth, “myData.csv”))  
+```
+
+* Don't save your workspace. In Rstudio under Tools > Global Options > General uncheck restore workspace and set save workspace to never. Don’t use save() either. If there is an object that took awhile to create and you need it for another script use `saveRDS()` to save the individual objects or better yet save it to a normal file (tif, csv, shp, …) since these will be easier to reuse. 
+
+* Re-run code from the top frequently. If some part of the code takes too long for this to be practical consider using [targets](https://books.ropensci.org/targets/) or [reproducible](https://reproducible.predictiveecology.org/), or if that is too complex save the results and at least re-run everything else.
 
 ## Style
 Aspirational standard: https://style.tidyverse.org/. It is not necessary to follow every detail exactly. 
 
 Key points:
-* Pick a naming convention and stick to it. tidyverse uses snake_case but our old code uses camelCase so stick to that for now.
-* Use meaningful names that are consistent
+* Pick a naming convention and stick to it. tidyverse uses snake_case we sometimes uses camelCase pick one to stick to for each project.
+* Use meaningful names that are consistent. Eg. not `dat1`, `dat2` but `bee_obs_raw` and `bee_obs_use`.
 * Keep script to max 80 characters wide. 
     * Under Tools>Global Options>Code>Display you can add a margin line at 80 char
     * Use ctrl-shift-/ to reflow comments to max 80 char
@@ -12,7 +40,7 @@ Key points:
     * Place spaces around all infix operators (=, +, -, <-, etc.). The same rule applies when using = in function calls. Always put a space after a comma, and never before (just like in regular English). 
     * Rstudio will mostly indent for you. Use ctrl-i to fix indenting for a line or selection
     * Use <- for assignment not =. Use the shortcut alt-- to insert <- with spaces.
-    * You can use ctrl-shift-A to style code but I don't like the way it breaks over lines so I use the `styler` addin to style a selection and then add line breaks manually.
+    * You can use ctrl-shift-A to style code but I don't like the way it breaks over lines so I use the [styler](https://styler.r-lib.org/) RStudio Addin to style a selection and then add line breaks manually.
 
 ``` r
 # Good
@@ -21,24 +49,6 @@ average <- mean(feet / 12 + inches, na.rm = TRUE)
 # Bad
 average=mean(feet/12+inches,na.rm=TRUE)
 ```
-
-## Reproducibility
-All code should be reproducible on someone else's computer with minimal effort. 
-
-Best practices
-
-* [Never use setwd().](https://www.tidyverse.org/blog/2017/12/workflow-vs-script/) Set up your project so that all the files you need are in a folder within the project. If you need to get data that is outside the project use:
-```
-datPth <- “path/to/data/folder”
-myData <- read.csv(file.path(datPth, “myData.csv”))  
-```
-* Put all sourced files, hardcoded variables and any paths that might need to be changed at the top of the script. 
-
-* Don't save your workspace. In Rstudio under Tools > Global Options > General uncheck restore workspace and set save workspace to never. Don’t use save() either. If there is an object that took awhile to create and you need it for another script use `saveRDS()` to save the individual objects or better yet save it to a normal file (tif, csv, shp, …) since these will be easier to reuse. 
-
-* Always put all `library()` calls at the top of the page. Don't use `require()`. Don't use `package::fun()` in analysis scripts because then it is not clear the package is needed at the top of the script. 
-
-* For managing packages the best thing would probably be to use [renv](https://rstudio.github.io/renv/articles/renv.html) but we have not made that part of our regular workflows yet. In general we try to keep packages and R fairly up-to-date so we are all using the most recent versions.
 
 ## General
 * Avoid repetition. Use [functions](https://r4ds.had.co.nz/functions.html) and [loops or iteration functions (eg `apply`, `purrr::map`)](https://r4ds.had.co.nz/iteration.html)
