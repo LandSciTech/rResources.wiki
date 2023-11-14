@@ -27,6 +27,16 @@ myData <- read.csv(file.path(datPth, “myData.csv”))
 
 * Re-run code from the top frequently. If some part of the code takes too long for this to be practical consider using [targets](https://books.ropensci.org/targets/) or [reproducible](https://reproducible.predictiveecology.org/), or if that is too complex save the results and at least re-run everything else.
 
+* Avoid repetition. Use [functions](https://r4ds.had.co.nz/functions.html) and [loops or iteration functions (eg `apply`, `purrr::map`)](https://r4ds.had.co.nz/iteration.html)
+* Comment your code. Try to focus on the why instead of what the code is doing. If you use clear names and functional programming the what should be apparent. You can make sections in a large document to structure it with:
+
+``` r
+# Load data #--------------------------
+
+# Prepare data #-----------------------
+
+# Run model #--------------------------
+
 ## Style
 Aspirational standard: https://style.tidyverse.org/. It is not necessary to follow every detail exactly. 
 
@@ -50,15 +60,6 @@ average <- mean(feet / 12 + inches, na.rm = TRUE)
 average=mean(feet/12+inches,na.rm=TRUE)
 ```
 
-## General
-* Avoid repetition. Use [functions](https://r4ds.had.co.nz/functions.html) and [loops or iteration functions (eg `apply`, `purrr::map`)](https://r4ds.had.co.nz/iteration.html)
-* Comment your code. Try to focus on the why instead of what the code is doing. If you use clear names and functional programming the what should be apparent. You can make sections in a large document to structure it with:
 
-``` r
-# Load data #--------------------------
-
-# Prepare data #-----------------------
-
-# Run model #--------------------------
 
 ```
