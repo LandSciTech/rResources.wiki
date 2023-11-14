@@ -36,6 +36,7 @@ myData <- read.csv(file.path(datPth, “myData.csv”))
 # Prepare data #-----------------------
 
 # Run model #--------------------------
+```
 
 ## Style
 Aspirational standard: https://style.tidyverse.org/. It is not necessary to follow every detail exactly. 
@@ -58,8 +59,4 @@ average <- mean(feet / 12 + inches, na.rm = TRUE)
 
 # Bad
 average=mean(feet/12+inches,na.rm=TRUE)
-```
-
-
-
 ```
